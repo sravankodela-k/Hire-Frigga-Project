@@ -1,0 +1,278 @@
+AI Development Experience – Code0 VS Code Extension
+
+During the development and review of my Hiring-Frigga – Recruitment and Candidate Management System, I used the Code0 VS Code extension to understand the project architecture, analyze backend functionality, review MongoDB models and identify potential improvements.
+
+I used Code0 as a development assistant to understand the code and improve my technical knowledge. I also independently reviewed the relevant source files to verify its explanations.
+
+1. Project Architecture Understanding
+
+Task: I asked Code0 to analyze my MERN project folder structure and explain the responsibilities of the frontend and backend.
+
+What I learned:
+
+How the React frontend manages pages, components and user interactions.
+How the Express backend handles API requests.
+How React communicates with Express APIs using Axios.
+How Node.js and MongoDB work together.
+
+Independent verification: I checked important files such as App.jsx, Dashboard.jsx, api.js, server.js and app.js.
+
+Outcome: I gained a better understanding of the complete MERN application architecture and how data flows between frontend, backend and database.
+
+2. Candidate Creation API Analysis
+
+Task: I asked Code0 to review the candidate creation API and explain how candidate information is received, validated and saved in MongoDB.
+
+What I learned:
+
+How the POST /api/candidates endpoint works.
+How Express receives data through req.body.
+How authentication and validation middleware work.
+How the controller uses Candidate.create() to save candidate records.
+
+Independent verification: I reviewed candidateRoutes.js, candidateController.js, Candidate.js and the validation middleware.
+
+Outcome: I understood the complete candidate creation workflow and identified potential validation improvements, including email normalization and additional field-level validation.
+
+3. MongoDB Models and Schema Understanding
+
+Task: I asked Code0 to explain the User and Candidate MongoDB models, their fields, relationships and validation rules.
+
+What I learned:
+
+How Mongoose schemas define database fields.
+How required fields, default values, enums and data types work.
+How the User and Candidate models map to MongoDB collections.
+How candidate records are associated with recruiters using the owner ObjectId reference.
+
+Independent verification: I examined User.js, Candidate.js and candidateController.js.
+
+Outcome: I understood how MongoDB stores user and candidate information and how Mongoose manages relationships and schema validation.
+
+4. Authentication and Data Ownership Understanding
+
+Task: While reviewing the application architecture, I used Code0 to understand the authentication flow and protected candidate APIs.
+
+What I learned:
+
+How passwords are hashed using bcrypt.
+How JWT authentication works.
+How protected routes verify user identity.
+How candidate records are filtered using the authenticated user's ID.
+
+Independent verification: I reviewed the authentication controller, authentication middleware, User model and candidate controller.
+
+Outcome: I understood how authentication protects API endpoints and how recruiters access their own candidate records.
+
+5. Validation and Error Handling Review
+
+Task: I asked Code0 to identify potential bugs, missing validations and possible test cases in the candidate creation workflow.
+
+What I learned:
+
+How Express validation and Mongoose validation work together.
+How invalid requests are handled.
+How HTTP status codes communicate errors.
+Why validation should happen before saving data to MongoDB.
+
+Independent verification: I reviewed the route validators, Mongoose schema constraints and centralized error-handling middleware.
+
+Outcome: I identified potential improvements, including trimming email input before validation, adding consistent field-level validation and considering duplicate candidate email handling.
+
+
+
+
+
+
+Actual Prompt Given to Code0:
+
+I am developing a MERN stack project called Hiring-Frigga, a Recruitment and Candidate Management System.
+
+Please analyze my project folder structure and explain:
+
+What the backend folder does.
+What the frontend folder does.
+How React communicates with Express APIs.
+How Node.js and MongoDB work together.
+What each important file is responsible for.
+
+Please explain using simple language suitable for a developer with beginner-level MERN experience. Do not modify any files.
+
+What Code0 Helped Me Understand:
+
+Responsibilities of frontend and backend folders.
+React components, pages and API services.
+Express routes, controllers and middleware.
+How Axios connects React with Express APIs.
+How Node.js, Mongoose and MongoDB work together.
+
+Files Independently Verified:
+
+frontend/src/App.jsx
+frontend/src/main.jsx
+frontend/src/pages/Dashboard.jsx
+frontend/src/services/api.js
+backend/src/server.js
+backend/src/app.js
+backend/src/config/db.js
+
+Outcome: Understood the overall MERN architecture and the flow of information between frontend, backend and database.
+
+2. Candidate Creation API Analysis
+
+Objective: Understand how candidate information is received, validated and saved in MongoDB.
+
+Actual Prompt Given to Code0:
+
+Please review the candidate creation API in my HireTrack MERN project.
+
+Explain:
+
+Which API endpoint creates a candidate.
+How the request data is received.
+How the data is validated.
+How the candidate is saved in MongoDB.
+What happens when invalid data is submitted.
+
+Identify any bugs or missing validations. Suggest improvements, but explain them before changing any code.
+
+What Code0 Helped Me Understand:
+
+The POST /api/candidates endpoint.
+How Express receives JSON through req.body.
+How authentication and validation middleware work.
+How controllers process candidate information.
+How Candidate.create() saves records using Mongoose.
+How invalid data generates validation errors.
+
+Files Independently Verified:
+
+backend/src/routes/candidateRoutes.js
+backend/src/controllers/candidateController.js
+backend/src/models/Candidate.js
+backend/src/middleware/validate.js
+backend/src/middleware/errors.js
+
+Outcome: Understood the complete candidate creation workflow and identified potential improvements, such as trimming email input before validation and adding more consistent field-level validation.
+
+3. MongoDB Models and Schema Analysis
+
+Objective: Understand the User and Candidate models, their database fields and relationships.
+
+Actual Prompt Given to Code0:
+
+Analyze the MongoDB models in my HireTrack project.
+
+Explain:
+
+What collections are used.
+What fields are stored in the User model.
+What fields are stored in the Candidate model.
+How the candidate records are associated with users.
+How Mongoose schemas and validation work.
+
+Please explain with examples from my actual source code. Do not modify any files.
+
+What Code0 Helped Me Understand:
+
+How Mongoose models map to MongoDB collections.
+User model fields such as name, email, password and role.
+Candidate model fields such as name, email, phone, experience, source and stage.
+How the owner ObjectId references the User model.
+How Mongoose handles required fields, default values, enums and validation.
+
+Files Independently Verified:
+
+backend/src/models/User.js
+backend/src/models/Candidate.js
+backend/src/controllers/authController.js
+backend/src/controllers/candidateController.js
+
+Outcome: Understood how user and candidate information is stored, how candidate records are associated with recruiters and how Mongoose schema validation works.
+
+4. Authentication and Data Ownership Analysis
+
+Objective: Understand how authentication works and how candidate records are protected.
+
+Actual Prompt Given to Code0:
+
+Explain how authentication and protected candidate routes work in my Hiring-Frigga MERN project.
+
+Help me understand:
+
+How passwords are hashed using bcrypt.
+How JWT tokens are generated and verified.
+How authentication middleware protects API routes.
+How the authenticated user's ID is used to manage candidate records.
+
+Explain using examples from my existing source code. Do not modify any files.
+
+What Code0 Helped Me Understand:
+
+Password hashing with bcrypt.
+JWT generation during login.
+JWT verification through authentication middleware.
+Protected API routes.
+Candidate ownership using the authenticated user's ID.
+
+Files Independently Verified:
+
+backend/src/controllers/authController.js
+backend/src/middleware/auth.js
+backend/src/models/User.js
+backend/src/controllers/candidateController.js
+backend/src/routes/authRoutes.js
+
+Outcome: Improved my understanding of authentication, protected routes and recruiter-specific candidate data access.
+
+5. Validation and Error Handling Analysis
+
+Objective: Identify potential bugs, missing validations and error-handling improvements.
+
+Actual Prompt Given to Code0:
+
+Please review the candidate creation workflow in my Hiring-Frigga project.
+
+Identify potential validation issues, missing checks and possible error-handling improvements.
+
+Explain what happens when invalid candidate information is submitted.
+
+Suggest useful test cases for required fields, invalid email addresses, experience limits, invalid hiring stages and other candidate fields.
+
+Explain the findings using my existing source code. Do not modify any files.
+
+What Code0 Helped Me Understand:
+
+Difference between route-level validation and Mongoose schema validation.
+How invalid requests are handled.
+How HTTP 400 and 401 responses are used.
+Why email normalization should happen before email validation.
+How duplicate candidate emails could be handled.
+Which test cases should be considered for candidate creation.
+
+Files Independently Verified:
+
+backend/src/routes/candidateRoutes.js
+backend/src/controllers/candidateController.js
+backend/src/models/Candidate.js
+backend/src/middleware/validate.js
+backend/src/middleware/errors.js
+
+Outcome: Identified potential validation improvements and prepared test scenarios for checking invalid candidate data and authentication errors. These were review findings and suggested tests, not claims that all tests were executed.
+
+Overall Code0 Experience
+
+I used Code0 across five development activities to understand, analyze and review my Hiring-Frigga MERN stack application.
+
+Rather than blindly accepting AI-generated suggestions, I used Code0 to understand the existing implementation and independently checked the relevant source files.
+
+Through this experience, I improved my understanding of:
+
+MERN stack project architecture.
+React and Express API communication.
+REST API development and validation.
+MongoDB collections and Mongoose schemas.
+Authentication and JWT middleware.
+Error handling and code review practices.
+
+My key learning: Code0 helped me understand not only how the application works, but also why different components are used and how they interact in a real-world full-stack application.

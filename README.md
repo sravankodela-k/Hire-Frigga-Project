@@ -90,6 +90,14 @@ MongoDB
 
 ```text
 Hiring -  Frigga/
+
+├── Screenshots/
+│   ├── 01-login.png
+│   ├── 02-dashboard.png
+│   ├── 03-candidate-list.png
+│   ├── 04-add-candidate-form.png
+│   └── 05-add-candidate-filled.png
+├── Code0-AI-Development-Experience.md
 ├── backend/
 │   ├── src/
 │   │   ├── config/
@@ -132,12 +140,6 @@ Hiring -  Frigga/
 │   ├── .env.example
 │   ├── index.html
 │   └── package.json
-├── screenshots/
-│   ├── 01-login.png
-│   ├── 02-dashboard.png
-│   ├── 03-candidate-list.png
-│   ├── 04-add-candidate-form.png
-│   └── 05-add-candidate-filled.png
 ├── .gitignore
 └── README.md
 ```
@@ -462,7 +464,10 @@ I used Code0 to understand the project structure, review important backend and f
 | Error Handling | Asked Code0 to explain how API errors are handled and identify possible error scenarios in candidate operations. | Reviewed the error middleware, validation middleware, async handler, and candidate API operations. | Understood how validation errors and unexpected API errors are handled. Identified test cases such as invalid candidate IDs, missing required fields, unauthorized requests, and requests for candidates that do not exist. |
 
 **Note:** Code0 was used as a support tool for understanding and reviewing the application. The source code was independently checked to understand the actual implementation. The activities and outcomes above describe the work reviewed and should only be treated as completed tests where they were actually executed.
+ 
 
+ ---- For an detailed Understanding of CODE0 I have mentioned everything in file as mentioned CODE0-AI-DEVELOPMENT-EXPERIENCE.md
+ ---- In that file We have the Detailed Understanding of CODE0 and prompts also mentioned in that and My Understading of CODE0 also Mentioned........
 
 ## 14. Future Improvements
 
