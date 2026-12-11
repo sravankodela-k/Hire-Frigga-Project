@@ -90,6 +90,12 @@ MongoDB
 
 ```text
 Hiring -  Frigga/
+├── Screenshots/
+│   ├── 01-login.png
+│   ├── 02-dashboard.png
+│   ├── 03-candidate-list.png
+│   ├── 04-add-candidate-form.png
+│   └── 05-add-candidate-filled.png
 ├── backend/
 │   ├── src/
 │   │   ├── config/
@@ -132,12 +138,6 @@ Hiring -  Frigga/
 │   ├── .env.example
 │   ├── index.html
 │   └── package.json
-├── screenshots/
-│   ├── 01-login.png
-│   ├── 02-dashboard.png
-│   ├── 03-candidate-list.png
-│   ├── 04-add-candidate-form.png
-│   └── 05-add-candidate-filled.png
 ├── .gitignore
 └── README.md
 ```
