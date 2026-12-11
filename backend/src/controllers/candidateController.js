@@ -50,7 +50,7 @@ export const remove = asyncHandler(async (req, res) => {
   if (!validId(req.params.id)) 
     return res.status(400).json({ message: 'Invalid candidate id' });
   const candidate = await Candidate.findOneAndDelete({ _id: req.params.id, owner: req.user._id });
-  if (!candidate)]
+  if (!candidate)
     return res.status(404).json({ message: 'Candidate not found' });
   res.json({ message: 'Candidate deleted' });
 });
