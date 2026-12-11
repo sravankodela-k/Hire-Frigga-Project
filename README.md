@@ -90,14 +90,20 @@ MongoDB
 
 ```text
 Hiring -  Frigga/
+<<<<<<< HEAD
 
+=======
+>>>>>>> c17d884bc98bdd673c3c9334df64842f7cfd0969
 ├── Screenshots/
 │   ├── 01-login.png
 │   ├── 02-dashboard.png
 │   ├── 03-candidate-list.png
 │   ├── 04-add-candidate-form.png
 │   └── 05-add-candidate-filled.png
+<<<<<<< HEAD
 ├── Code0-AI-Development-Experience.md
+=======
+>>>>>>> c17d884bc98bdd673c3c9334df64842f7cfd0969
 ├── backend/
 │   ├── src/
 │   │   ├── config/
