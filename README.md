@@ -439,7 +439,7 @@ The above screnshots are placed in Screenshot folder you can check there...
 
 ## 12. Known Limitations
 
-- The frontend stores the JWT in browser `localStorage`; production deployments should evaluate secure HTTP-only cookies and appropriate CSRF protection.
+- The frontend stores the JWT in browser; production deployments should evaluate secure HTTP-only cookies and appropriate CSRF protection.
 - Email notifications are not implemented.
 - Resume upload and resume parsing are not implemented.
 - Interview calendar integration is not implemented.
@@ -448,17 +448,21 @@ The above screnshots are placed in Screenshot folder you can check there...
 - The project currently has no automated test suite defined in its npm scripts.
 - The built-in Super Admin seed is an initial account bootstrap mechanism; account administration and password reset workflows are not a complete admin-management module.
 
+
 ## 13. Code0 AI Development Experience
 
-Complete this section using your actual experience with Code0. Do not claim Code0 usage, prompts, generated code, or test outcomes unless you personally performed and verified those activities.
+I used Code0 to understand the project structure, review important backend and frontend functionalities, and identify possible issues. I also independently checked the source code to understand how the application works.
 
-| Activity | Actual Code0 prompt / task used | What was independently checked | Actual outcome |
+| **Activity** | **Actual Code0 prompt / task used** | **What I independently verified** | **Actual outcome** |
 |---|---|---|---|
-| Backend/API work | To be completed by project author | Endpoint behavior, validation, authorization | To be completed |
-| React UI work | To be completed by project author | Forms, navigation, responsive layout | To be completed |
-| Database work | To be completed by project author | MongoDB connection, schemas, CRUD persistence | To be completed |
-| Debugging | To be completed by project author | Reproduced issue and verified fix | To be completed |
-| Refactoring/testing | To be completed by project author | Code quality and retested workflows | To be completed |
+| Project Architecture | Asked Code0 to explain the backend and frontend folders, how React communicates with Express, and what the important files do. | Checked the project's folder structure and source files, including Express routes, React pages, and API service. | Understood the frontend-to-backend request flow and each application's main responsibilities. |
+| API Validation | Asked Code0 to review candidate creation, explain its validation flow, and identify missing validations or possible bugs. | Checked the candidate route, controller, Mongoose model, and error middleware. | Identified that candidate email input is validated before trimming, while `phone`, `source`, and `notes` mainly rely on Mongoose schema validation. Also discussed whether duplicate candidate emails should be allowed per recruiter. |
+| MongoDB Models | Asked Code0 to explain the User and Candidate models, their fields, and how candidates are linked to users. | Checked both Mongoose schemas and the candidate controller. | Learned how schemas define field types, defaults, and validation rules. Understood that the User and Candidate models use `users` and `candidates` collections, and each candidate's `owner` ObjectId refers to a user. |
+| Authentication | Asked Code0 to explain how login tokens and protected candidate routes work while understanding the project architecture. | Checked password hashing with bcrypt, JWT verification in protected routes, and candidate queries scoped to the authenticated user. | Confirmed that passwords are hashed, protected routes verify JWT tokens, and candidate records are accessed based on the logged-in user's ID. A broader authentication security review is still needed. |
+| Error Handling | Asked Code0 to explain how API errors are handled and identify possible error scenarios in candidate operations. | Reviewed the error middleware, validation middleware, async handler, and candidate API operations. | Understood how validation errors and unexpected API errors are handled. Identified test cases such as invalid candidate IDs, missing required fields, unauthorized requests, and requests for candidates that do not exist. |
+
+**Note:** Code0 was used as a support tool for understanding and reviewing the application. The source code was independently checked to understand the actual implementation. The activities and outcomes above describe the work reviewed and should only be treated as completed tests where they were actually executed.
+
 
 ## 14. Future Improvements
 
